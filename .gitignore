@@ -1,0 +1,20 @@
+# Maven
+target/
+# NetBeans
+nbproject/private/
+build/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+# IntelliJ / VS Code / Eclipse
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+# Divers
+*.class
+*.log
+.DS_Store

@@ -1,0 +1,88 @@
+@startuml
+' Rendu : https://www.plantuml.com/plantuml ou extension PlantUML (VS Code / NetBeans)
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+package model {
+  class Grid { +neighbors(idx, mv, out, cost) +canMove() +setBlocked() }
+  class Environment { +setObstacle() +moveRobot() +addListener() }
+  class Robot
+  enum Movement { FOUR  EIGHT }
+  class Position <<record>>
+  interface "Environment.Listener" as EL
+}
+package algorithm {
+  interface PathFinder { +findPath(grid, start, goal, mv, h, budget) : PathResult }
+  interface IncrementalPathFinder { +initialize() +notifyStart() +notifyCellChanged() +compute() }
+  abstract class BestFirstSearch { #priority(g, h) }
+  class BreadthFirstSearch
+  class DijkstraSearch
+  class GreedyBestFirst
+  class AStarSearch
+  class WeightedAStar
+  class AnytimeAStar <<ARA*>>
+  class JumpPointSearch
+  class DStarLite
+  interface Heuristic { +estimate() +admissibleFor() }
+  class PathResult <<record>>
+  class TimeBudget
+  class BinaryHeap
+  class SearchArrays
+}
+package navigation {
+  class Navigator { +begin() +step() +remainingPath() }
+  interface ReplanStrategy
+  class FullReplanStrategy
+  class IncrementalReplanStrategy
+  class PathValidator
+  class ObstacleGenerator
+}
+package gui {
+  class MainFrame
+  class GridPanel
+  class ControlPanel
+  class StatsPanel
+  class SimulationController
+  class BenchmarkDialog
+}
+package benchmark {
+  class BenchmarkRunner
+  class ScenarioFactory
+  class ChartBuilder
+  class ResultExporter
+}
+
+Environment *-- Grid
+Environment *-- Robot
+Environment ..> EL : notifie
+Navigator ..|> EL
+GridPanel ..|> EL
+SimulationController ..|> EL
+Navigator --> Environment
+Navigator --> ReplanStrategy
+FullReplanStrategy ..|> ReplanStrategy
+IncrementalReplanStrategy ..|> ReplanStrategy
+FullReplanStrategy --> PathFinder
+IncrementalReplanStrategy --> IncrementalPathFinder
+IncrementalPathFinder --|> PathFinder
+BestFirstSearch ..|> PathFinder
+DijkstraSearch --|> BestFirstSearch
+GreedyBestFirst --|> BestFirstSearch
+AStarSearch --|> BestFirstSearch
+WeightedAStar --|> BestFirstSearch
+BreadthFirstSearch ..|> PathFinder
+AnytimeAStar ..|> PathFinder
+JumpPointSearch ..|> PathFinder
+DStarLite ..|> IncrementalPathFinder
+PathFinder ..> Heuristic
+PathFinder ..> PathResult
+PathFinder ..> TimeBudget
+BestFirstSearch --> BinaryHeap
+BestFirstSearch --> SearchArrays
+MainFrame *-- GridPanel
+MainFrame *-- ControlPanel
+MainFrame *-- StatsPanel
+SimulationController --> Navigator
+BenchmarkDialog --> BenchmarkRunner
+BenchmarkRunner --> ScenarioFactory
+@enduml
