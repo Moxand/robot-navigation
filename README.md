@@ -24,7 +24,7 @@ avec 4 heuristiques (Octile, Manhattan, Euclidienne, Chebyshev), déplacements 4
 - **Apache NetBeans 17+** (ou IntelliJ / Eclipse / VS Code) — Maven est intégré à NetBeans
 - Aucune bibliothèque externe, hormis JUnit 5 pour les tests (téléchargé par Maven)
 
-## Ouvrir et lancer avec NetBeans
+## Ouvrir et lancer avec Apache NetBeans
 
 1. `Fichier › Ouvrir un projet…` puis choisir le dossier `robot-navigation` (l'icône Maven apparaît).
 2. Clic droit sur le projet › `Propriétés › Sources` : vérifier *Source/Binary Format = 17* ou plus.
